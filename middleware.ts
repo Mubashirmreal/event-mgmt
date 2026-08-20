@@ -1,4 +1,4 @@
-import { isAuthDisabled } from "@/auth";
+import { isAuthDisabled } from "@/lib/auth-config";
 import { NextRequest, NextResponse } from "next/server";
 
 export default function middleware(req: NextRequest) {

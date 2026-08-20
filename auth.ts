@@ -5,10 +5,9 @@ import { eq } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { users } from "@/lib/db/schema";
 import type { Session } from "next-auth";
+import { isAuthDisabled } from "@/lib/auth-config";
 
-export function isAuthDisabled() {
-    return process.env.DISABLE_AUTH === "true";
-}
+export { isAuthDisabled } from "@/lib/auth-config";
 
 const DEMO_SESSION: Session = {
     user: {
@@ -85,9 +84,6 @@ const nextAuth = NextAuth({
 });
 
 export const { handlers, signIn, signOut } = nextAuth;
-
-/** Raw NextAuth auth — use for middleware only (not the demo wrapper). */
-export const nextAuthAuth = nextAuth.auth;
 
 const _auth = nextAuth.auth;
 
