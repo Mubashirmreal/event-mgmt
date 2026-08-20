@@ -86,13 +86,18 @@ const nextAuth = NextAuth({
 
 export const { handlers, signIn, signOut } = nextAuth;
 
+/** Raw NextAuth auth — use for middleware only (not the demo wrapper). */
+export const nextAuthAuth = nextAuth.auth;
+
 const _auth = nextAuth.auth;
 
-export async function auth(
-    ...args: Parameters<typeof _auth>
-): ReturnType<typeof _auth> {
+/** Get the current session in Server Components and Route Handlers. */
+export async function getSession(): Promise<Session | null> {
     if (isAuthDisabled()) {
-        return DEMO_SESSION as Awaited<ReturnType<typeof _auth>>;
+        return DEMO_SESSION;
     }
-    return _auth(...args);
+    return _auth();
 }
+
+/** Alias for getSession — use in pages and API routes. */
+export { getSession as auth };
