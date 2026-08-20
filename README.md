@@ -31,22 +31,17 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Demo Mode
 
-Authentication is disabled by default for demos. Set in `.env.local`:
+Authentication is **disabled by default** — visitors go straight to the dashboard with no login. No env var needed on Vercel.
 
-```
-DISABLE_AUTH="true"
-```
-
-Visitors go straight to the dashboard with no login. To re-enable auth, set `DISABLE_AUTH="false"` and run `npm run db:seed` to create an admin user.
+To re-enable auth, set `DISABLE_AUTH="false"` in `.env.local` (or Vercel env vars) and run `npm run db:seed` to create an admin user.
 
 ## Deploy on Vercel
 
 1. Push to GitHub and import the repo in Vercel
 2. Set environment variables:
    - `DATABASE_URL` — your Neon connection string
-   - `AUTH_SECRET` — `openssl rand -base64 32`
-   - `DISABLE_AUTH` — `"true"` for demo, `"false"` for production
-   - `NEXTAUTH_URL` — your deployment URL
+   - `AUTH_SECRET` — `openssl rand -base64 32` (only needed if auth is enabled)
+   - `NEXTAUTH_URL` — your deployment URL (only needed if auth is enabled)
 
 ## Scripts
 

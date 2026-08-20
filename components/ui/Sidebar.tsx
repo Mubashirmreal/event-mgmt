@@ -88,27 +88,27 @@ export function Sidebar({ user, demoMode = false }: SidebarProps) {
 
             {/* User footer */}
             <div className="border-t border-gray-200 px-4 py-4">
-                <div className="mb-3 flex flex-col">
-                    <span className="truncate text-sm font-medium text-gray-900">
-                        {user.name ?? user.email}
-                    </span>
-                    <span className="mt-0.5 text-xs capitalize text-gray-400">
-                        {user.role}
-                    </span>
-                </div>
-
                 {demoMode ? (
-                    <p className="rounded-lg bg-amber-50 px-3 py-2 text-xs font-medium text-amber-700">
-                        Demo mode — auth disabled
-                    </p>
+                    <p className="text-xs text-gray-400">Demo preview</p>
                 ) : (
-                    <button
-                        onClick={() => signOut({ callbackUrl: "/login" })}
-                        className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-gray-500 transition-colors hover:bg-red-50 hover:text-red-600"
-                    >
-                        <LogOut size={15} />
-                        Sign out
-                    </button>
+                    <>
+                        <div className="mb-3 flex flex-col">
+                            <span className="truncate text-sm font-medium text-gray-900">
+                                {user.name ?? user.email}
+                            </span>
+                            <span className="mt-0.5 text-xs capitalize text-gray-400">
+                                {user.role}
+                            </span>
+                        </div>
+
+                        <button
+                            onClick={() => signOut({ callbackUrl: "/login" })}
+                            className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-gray-500 transition-colors hover:bg-red-50 hover:text-red-600"
+                        >
+                            <LogOut size={15} />
+                            Sign out
+                        </button>
+                    </>
                 )}
             </div>
         </aside>
