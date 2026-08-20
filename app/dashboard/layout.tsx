@@ -2,6 +2,9 @@ import { auth, isAuthDisabled } from "@/auth";
 import { redirect } from "next/navigation";
 import { Sidebar } from "@/components/ui/Sidebar";
 
+/** Dashboard pages need DB + auth at request time — skip static prerender on build. */
+export const dynamic = "force-dynamic";
+
 export default async function DashboardLayout({
     children,
 }: {
