@@ -40,8 +40,9 @@ To re-enable auth, set `DISABLE_AUTH="false"` in `.env.local` (or Vercel env var
 1. Push to GitHub and import the repo in Vercel
 2. Set environment variables:
    - `DATABASE_URL` — your Neon connection string
-   - `AUTH_SECRET` — `openssl rand -base64 32` (only needed if auth is enabled)
-   - `NEXTAUTH_URL` — your deployment URL (only needed if auth is enabled)
+   - `DISABLE_AUTH` — `"false"` to require login
+   - `AUTH_SECRET` — run `openssl rand -base64 32` and paste the result
+   - `AUTH_URL` — your deployment URL (e.g. `https://event-mgmt-three.vercel.app`)
 
 ## Scripts
 

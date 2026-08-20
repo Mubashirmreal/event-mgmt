@@ -20,6 +20,8 @@ const DEMO_SESSION: Session = {
 };
 
 const nextAuth = NextAuth({
+    trustHost: true,
+    secret: process.env.AUTH_SECRET,
     session: {
         strategy: "jwt",
     },
