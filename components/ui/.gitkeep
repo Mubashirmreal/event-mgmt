@@ -1,0 +1,2 @@
+# Place shared UI primitives here (buttons, inputs, modals, etc.)
+# Components in this folder should be presentational / headless only.
